@@ -76,8 +76,9 @@ questions, and how many words were cut. Nothing added, nothing guessed.
 
 Everyone is responsible for something, so first it finds out what is yours. It says what the grenade is about and sorts its
 open points into **domains** - the areas someone owns: "the checkout service's API", "release testing", "the product
-requirements for exports". Domains your responsibilities reference already settles are settled; about the rest it asks you
-"Which of these domains are yours?", and offers to save your answers so it won't ask about them again.
+requirements for exports". Domains your responsibilities reference already settles are settled; the rest you tick in a
+checkbox dialog, "Which of these domains are yours?", and it offers to save your answers so it won't ask about them again.
+(The easy-or-hard choice is the same kind of dialog, with one pick.)
 
 Then SlopMaster 3000 gives you:
 

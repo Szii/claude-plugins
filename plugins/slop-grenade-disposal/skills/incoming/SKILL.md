@@ -48,8 +48,9 @@ score and their one-line sentence. Nothing more of their reports unless the user
 
 ## 4. How should we handle the sinner?
 
-If the arguments carried `--easy` or `--hard`, that is the answer. Otherwise ask the user with the question tool - one
-question, "How should we handle the sinner?", two options:
+If the arguments carried `--easy` or `--hard`, that is the answer. Otherwise, once the bench has found slop, ask with the
+interactive question tool (`AskUserQuestion`) - never a typed answer: one single-select question, "How should we handle
+the sinner?" (header "Sentence"), two options:
 
 - **Easy way** - defuse it: the few lines it should have been.
 - **Hard way** - invoke SlopMaster 3000: their slop is their problem.
@@ -85,12 +86,14 @@ invoked, find out what is whose. SlopMaster runs as a subagent and cannot ask th
 
    It lists domains under "Mine" and "Not mine". A domain it plainly settles is settled - never asked about. The reference
    is there so SlopMaster 3000 does not have to ask.
-3. **Ask about the rest.** For the domains the reference does not settle (all of them when there is no reference), ask
-   with the question tool, opening with "SlopMaster 3000 needs to know what is yours before it throws anything back":
-   multi-select, "Which of these domains are yours?", one option a domain (its name as the label, its open points as the
-   description), up to four domains a question and four questions a call - past that, a numbered list in plain text, and
-   wait for the numbers. A domain not picked is not theirs.
-4. **Offer to remember.** When anything was asked, ask in the same call if there is room, else right after: save the answers
+3. **Ask about the rest - checkboxes, always.** For the domains the reference does not settle (all of them when there is no
+   reference), ask with the interactive question tool (`AskUserQuestion`) and `multiSelect: true`, so the user ticks boxes:
+   each question "Which of these domains are yours?" (header "Yours?"), one option a domain - its name as the label, its
+   open points as the description. The tool takes two to four options a question and four questions a call: split the
+   domains across questions, and past sixteen, across calls; a lone domain left over gets a "None of the above" option
+   beside it. Never fall back to typed answers. A domain not ticked is not theirs.
+4. **Offer to remember.** When anything was asked, ask in the same call if there is room, else right after - a
+   single-select question: save the answers
    to `~/.claude/slop-grenade-disposal/responsibilities.md` (every project), to
    `.claude/slop-grenade-disposal/responsibilities.md` (this project only), or not at all. Saving adds each answered domain
    under "Mine" or "Not mine", in the shape of `references/responsibilities-template.md` beside this file (a new file takes
