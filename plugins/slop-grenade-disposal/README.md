@@ -24,7 +24,11 @@ flowchart TD
     D -- Yes --> E{How should we<br/>handle the sinner?}
     E -- Easy way --> F[Defuse the target]
     F --> X
-    E -- Hard way --> G[Invoke SlopMaster 3000]
+    E -- Hard way --> H[Assess what it is about<br/>and the domains of its open points]
+    H --> R{Does your reference<br/>settle every domain?}
+    R -- No --> Q[Ask which domains are yours,<br/>offer to save the answers]
+    Q --> G[Invoke SlopMaster 3000]
+    R -- Yes --> G
     subgraph S[SlopMaster 3000]
         direction LR
         S1((The grenade<br/>strikes back)) --> S2[Filter out<br/>the useful info] --> S3[Find the open points outside<br/>your responsibility] --> S4[Slopify them<br/>to oblivion] --> S5((Profit))
@@ -70,21 +74,27 @@ questions, and how many words were cut. Nothing added, nothing guessed.
 
 ## The hard way
 
-SlopMaster 3000 gives you:
+Everyone is responsible for something, so first it finds out what is yours. It says what the grenade is about and sorts its
+open points into **domains** - the areas someone owns: "the checkout service's API", "release testing", "the product
+requirements for exports". Domains your responsibilities reference already settles are settled; about the rest it asks you
+"Which of these domains are yours?", and offers to save your answers so it won't ask about them again.
+
+Then SlopMaster 3000 gives you:
 
 - **Filtered out - for your eyes only**: the useful info, which the grenade leaves out.
-- **Returned to sender**: every open point outside your responsibility.
-- **Sadly yours**: the points your responsibilities do cover. It is honest about these.
+- **Returned to sender**: every open point in a domain that is not yours.
+- **Sadly yours**: the points in your domains. It is honest about these.
 - **The grenade**: the reply, ready to copy. Polite to a fault, enormous, empty: every point back as a clarifying question,
   a Stakeholder Alignment Matrix where every owner is the sender, a sync for them to schedule. No insults, no false
   statements, no promises on your behalf.
 - **Profit**: the reading time handed back.
 
-### Your responsibilities
+### Your responsibilities reference
 
-By default you are responsible for nothing, so everything goes back. To care about something after all, put a
-`responsibilities.md` in `~/.claude/slop-grenade-disposal/` (every project) or `.claude/slop-grenade-disposal/` (one
-project), listing what is genuinely yours - see [the default](skills/incoming/references/responsibilities.md).
+The reference is there so SlopMaster 3000 doesn't have to ask: `responsibilities.md` in `~/.claude/slop-grenade-disposal/`
+(every project) or `.claude/slop-grenade-disposal/` (one project, which wins), with your domains under "Mine" and "Not
+mine" - see [the template](skills/incoming/references/responsibilities-template.md). Write it yourself, or let it grow from
+your answers: each grenade asks only about domains it hasn't seen yet.
 
 ## A word of caution
 

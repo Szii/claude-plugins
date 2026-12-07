@@ -71,14 +71,36 @@ italics: *It is not that bad, figure it out.*
 
 ## 5b. The hard way: invoke SlopMaster 3000
 
-1. **The user's responsibilities**: read the first of these that exists -
+SlopMaster 3000 sends back only what is not the user's - and everyone is responsible for something. So before it is
+invoked, find out what is whose. SlopMaster runs as a subagent and cannot ask the user itself: this skill asks in its name.
+
+1. **Assess the grenade.** Say in one line what it is about. Then list every open point in it - an ask, a question, a
+   decision, a gap the work needs filled - and the **domain** each falls in: an area someone owns, named as concretely as
+   the target allows - a service or a part of the code ("the checkout service's API", not "backend"), a kind of work
+   ("release testing", "the deployment pipeline", "UX copy"), a decision ("the product requirements for exports"). Points
+   that share an owner share a domain. Show the user this map briefly: domains, each with its points.
+2. **Read the user's responsibilities reference**, the first of these that exists:
    - `.claude/slop-grenade-disposal/responsibilities.md` in the current project,
-   - `~/.claude/slop-grenade-disposal/responsibilities.md`,
-   - `references/responsibilities.md` beside this file (the default: the user is responsible for nothing at all).
-2. Spawn `slopmaster-3000` (`slop-grenade-disposal:slopmaster-3000`) once, with the full target text verbatim, its source,
-   the sender's name if known, and the responsibilities text verbatim.
-3. Show its report as it returns it: the useful info filtered out for the user, the open points it sends back, the ones that
+   - `~/.claude/slop-grenade-disposal/responsibilities.md`.
+
+   It lists domains under "Mine" and "Not mine". A domain it plainly settles is settled - never asked about. The reference
+   is there so SlopMaster 3000 does not have to ask.
+3. **Ask about the rest.** For the domains the reference does not settle (all of them when there is no reference), ask
+   with the question tool, opening with "SlopMaster 3000 needs to know what is yours before it throws anything back":
+   multi-select, "Which of these domains are yours?", one option a domain (its name as the label, its open points as the
+   description), up to four domains a question and four questions a call - past that, a numbered list in plain text, and
+   wait for the numbers. A domain not picked is not theirs.
+4. **Offer to remember.** When anything was asked, ask in the same call if there is room, else right after: save the answers
+   to `~/.claude/slop-grenade-disposal/responsibilities.md` (every project), to
+   `.claude/slop-grenade-disposal/responsibilities.md` (this project only), or not at all. Saving adds each answered domain
+   under "Mine" or "Not mine", in the shape of `references/responsibilities-template.md` beside this file (a new file takes
+   its heading, comment and two sections, never its example lines), so the next grenade in those domains asks nothing.
+   The template is a format, never the user's responsibilities.
+5. **Invoke SlopMaster 3000**: spawn `slopmaster-3000` (`slop-grenade-disposal:slopmaster-3000`) once, with the full target
+   text verbatim, its source, the sender's name if known, the one-line assessment, the open points by domain, and which
+   domains are the user's.
+6. Show its report as it returns it: the useful info filtered out for the user, the open points it sends back, the ones that
    are sadly the user's own, the grenade in one fenced block ready to copy, and the profit line.
-4. End with exactly this line, in italics: *Their slop is their problem.*
+7. End with exactly this line, in italics: *Their slop is their problem.*
 
 Never post the grenade anywhere, even if asked in the same breath: hand it over, and let the user throw it.
