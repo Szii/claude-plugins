@@ -16,9 +16,14 @@ Read the target and count:
   deadline, an error message. Each counts once, however often the text repeats it.
 - **Asks**: things someone must do.
 - **Freight**: everything else - restating the title, a summary of the summary, "it's worth noting", "in today's fast-paced",
-  generic best practice that fits any ticket, headers over one-line sections, a conclusion repeating the bullets.
+  generic best practice that fits any ticket, template sections whose content would fit any ticket (background,
+  objectives, impact, risks), acceptance criteria nobody could test ("loads quickly", "intuitive", "all edge cases
+  handled"), claims of testing with nothing behind them, headers over one-line sections, a conclusion repeating the
+  bullets.
 
-Estimate the share of the words that carries a fact or an ask. Below a third, the books do not balance.
+Estimate the share of the words that carries a fact or an ask, across the whole text. Below a third, the books do not
+balance - and a good paragraph does not buy back the sections around it: one real number in a page of template is a
+page of freight with one number in it.
 
 ## What is not slop
 

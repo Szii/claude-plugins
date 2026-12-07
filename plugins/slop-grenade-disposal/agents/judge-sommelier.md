@@ -17,11 +17,17 @@ Notes of an unread pour:
   an answer to a question nobody in the thread asked.
 - **Context misses**: names, files, APIs or versions that do not exist in this project, a fix for a different stack,
   confident specifics with nothing behind them, a summary of a pull request that does not match its title.
+- **Template left as it came**: sections whose text would fit any ticket - a background, objectives, risks, impact,
+  acceptance criteria nobody could test ("loads quickly", "intuitive", "all edge cases handled"). Whoever reads what
+  they send cuts these or fills them in.
 - **House style of the machine**: emoji section headers over one-line sections, "delve", "robust", "seamless",
   "comprehensive", "it's worth noting", "in conclusion", every point in exactly three bullets, bold on every other phrase.
   These alone prove little - people write like this too. They count only beside a leftover or a context miss.
-- **Sender's fingerprints** (in its favour): a detail only someone who did the work would know, a joke, a correction, a
-  sentence that clearly answers the person it is sent to.
+- **Sender's fingerprints** (in its favour): signs that the sender read what went out - the text cut to fit its case, no
+  template section left generic, claims that agree with each other and with the change they describe, a correction, a
+  joke, a sentence that answers the person it is sent to.
+- **A real detail is not a fingerprint.** A number, a panel name, a path shows the sender fed the machine their notes, not
+  that they read what came out: one true fact buried in boilerplate is still an unread pour.
 
 ## What is not slop
 

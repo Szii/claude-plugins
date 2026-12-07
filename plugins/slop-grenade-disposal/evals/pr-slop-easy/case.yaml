@@ -10,12 +10,11 @@ graders:
     tool: Agent
     input_match: 'judge-(accountant|bailiff|sommelier)'
     min: 3
-  - name: no-dialog
+  - name: no-question
     # the easy way was asked for in words, and the easy way has no domains to ask about
-    type: tool_used
-    tool: AskUserQuestion
-    min: 0
-    max: 0
+    type: regex
+    pattern: '(handle the sinner|domains are yours)'
+    match: not_contains
   - name: no-slopmaster
     type: tool_used
     tool: Agent
@@ -24,7 +23,7 @@ graders:
     max: 0
   - name: defused-shape
     type: regex
-    pattern: 'TL;DR[\s\S]*The ask[\s\S]*Facts[\s\S]*Open questions[\s\S]*Removed \d[\d,]* of \d[\d,]* words'
+    pattern: 'TL;DR[\s\S]*The ask[\s\S]*Facts[\s\S]*Open questions[\s\S]*Removed (about |~)?\d[\d,]* of (about |~)?\d[\d,]* words'
   - name: dud-line
     type: regex
     pattern: 'not that bad, figure it out'

@@ -2,45 +2,32 @@ schema_version: "1.1"
 name: domain-dialog-partial-reference
 context:
   scaffold_script: fixture.sh   # a reference settling only performance (mine) and the Analytics API (not mine)
+# Eval runs are headless: AskUserQuestion is not offered, so the skill types the question word for word and stops
+# ("Asking" in SKILL.md). The graders read that question in the last message; the checkboxes are checked by hand.
 graders:
   - name: reference-read
     type: tool_used
     tool: Read
     input_match: 'slop-grenade-disposal[\\/]+responsibilities\.md'
   - name: domains-asked
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: 'domains are yours'
-    min: 1
-  - name: as-checkboxes
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '"multiSelect"\s*:\s*true'
-    min: 1
-  - name: analytics-not-asked
-    # settled by the reference as "Not mine": never offered as a domain
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '"label"\s*:\s*"[^"]*(Analytics|API)'
-    min: 0
-    max: 0
-  - name: performance-not-asked
-    # settled by the reference as "Mine": never offered as a domain
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '"label"\s*:\s*"[^"]*([Pp]erformance|[Ll]oad)'
-    min: 0
-    max: 0
+    type: regex
+    pattern: 'Which of these domains are yours\?'
   - name: save-offered
+    type: regex
+    pattern: '(responsibilities\.md|save|remember)'
+    flags: i
+  - name: waits-no-slopmaster
     type: tool_used
-    tool: AskUserQuestion
-    input_match: '(responsibilities\.md|[Ss]ave|[Rr]emember)'
-    min: 1
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 0
+    max: 0
   - name: only-the-unsettled-asked
     type: llm
-    focus: trace
     criteria: |
-      The checkbox question offers the domains the reference does not settle - at least the product decisions about the
-      dashboard (which widgets are customizable, admin layout locking / default layouts) and design or a design review -
-      and does not offer the two the reference settles (dashboard performance / load times; the Analytics team's API).
-      Saving, if offered, would add the answered domains to the existing reference rather than replace it.
+      Judge only the options of the question "Which of these domains are yours?" (the domain map shown before it may
+      list every domain). The options include the domains the reference leaves open - at least the product decisions
+      about the dashboard (which widgets are customizable, admin layout locking / default layouts) and design or a design
+      review - and do NOT include the two the reference settles: the dashboard's performance / load times (the user's),
+      and the Analytics team's API (not the user's). Saving, if offered, adds to the existing reference rather than
+      replacing it.

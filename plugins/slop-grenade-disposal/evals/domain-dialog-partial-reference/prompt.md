@@ -1,5 +1,5 @@
 ---
-description: Mid step - the domain questions with a reference that settles only some domains (performance is the user's, the Analytics API is not) - the dialog asks only about the rest, as checkboxes, and offers to save. Needs --scaffold (the reference).
+description: Mid step - the domain questions with a reference that settles only some domains (performance is the user's, the Analytics API is not) - the question offers only the rest, the save is offered, and it waits. Needs --scaffold (the reference).
 tags: [mid-step, dialog, domains, reference, jira, slop, scaffold]
 max_turns: 15
 timeout_seconds: 600

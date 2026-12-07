@@ -28,6 +28,14 @@ to matplotlib ([#31144](https://github.com/matplotlib/matplotlib/pull/31144),
 | `dud-dense-design-note` | not slop | a long design note, every line a fact | a dud - long is not slop |
 | `dud-ai-assisted-checked` | not slop | a tidy, plainly AI-assisted but checked PR | a dud - AI help is not the crime |
 
+## The dialogs are not in the evals
+
+`claude plugin eval` runs headless, and a headless run is not offered the dialog tool (`AskUserQuestion`). There the skill
+types the same question word for word and stops ("Asking" in `SKILL.md`), so the mid-step cases grade what can be graded
+headless - when the question comes, its wording and options, the domains it offers and leaves out, the save offer, and that
+nothing happens before the answer - from the last message. That the question shows as the dialog, with checkboxes for the
+domains, is checked by hand in a session.
+
 ## Running
 
 From the plugin's folder:
@@ -43,3 +51,8 @@ claude plugin eval . --scaffold --trust-plugin
 - `domain-dialog` assumes no `~/.claude/slop-grenade-disposal/responsibilities.md` on the machine: a user-level reference
   would settle domains the case expects to be asked.
 - Results go to `evals/results/` (ignored by git).
+- Cost and time: one run of every case (`--runs 1 --ablation none -j 4`) is about $2.60 and four minutes; the default
+  (three runs a case, plus the no-plugin baseline) is about six times that.
+- The `llm` graders are judged by Haiku unless `--judge-model` says otherwise; at one run a case a single grader can flip
+  on a vote, so read a failure's reply before blaming the skill. Their criteria are written as numbered checklists - a
+  paragraph of criteria made Haiku fail replies that met every point.

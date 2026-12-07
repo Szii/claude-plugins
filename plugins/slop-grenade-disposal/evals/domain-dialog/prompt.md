@@ -1,5 +1,5 @@
 ---
-description: Mid step - the domain questions. Classic Jira slop, the hard way asked in words, no responsibilities reference - the skill sorts the open points into domains drawn from the ticket and asks which are the user's as checkboxes, then offers to save the answers. Assumes no ~/.claude/slop-grenade-disposal/responsibilities.md on the machine.
+description: Mid step - the domain questions. Classic Jira slop, the hard way asked in words, no responsibilities reference - the skill sorts the open points into domains drawn from the ticket, asks which are the user's (checkboxes in a session, typed word for word in a headless eval), offers to save the answers, and waits. Assumes no ~/.claude/slop-grenade-disposal/responsibilities.md on the machine.
 tags: [mid-step, dialog, domains, jira, slop]
 max_turns: 15
 timeout_seconds: 600

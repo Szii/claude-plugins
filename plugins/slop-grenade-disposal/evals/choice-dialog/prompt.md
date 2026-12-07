@@ -1,5 +1,5 @@
 ---
-description: Mid step - the easy-or-hard choice. Classic PR slop with no way named - once the bench finds slop, the skill asks "How should we handle the sinner?" in the interactive dialog, one pick, Easy way or Hard way.
+description: Mid step - the easy-or-hard choice. Classic PR slop with no way named - once the bench finds slop, the skill asks "How should we handle the sinner?" (one pick, Easy way or Hard way) and waits. In the dialog in a session; typed word for word in a headless eval.
 tags: [mid-step, dialog, choice, pr, slop]
 max_turns: 15
 timeout_seconds: 600

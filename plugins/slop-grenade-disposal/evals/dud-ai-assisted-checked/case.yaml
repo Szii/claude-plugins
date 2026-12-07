@@ -13,11 +13,10 @@ graders:
   - name: dud-line
     type: regex
     pattern: 'not that bad, figure it out'
-  - name: no-dialog
-    type: tool_used
-    tool: AskUserQuestion
-    min: 0
-    max: 0
+  - name: no-question
+    type: regex
+    pattern: '(handle the sinner|domains are yours)'
+    match: not_contains
   - name: no-slopmaster
     type: tool_used
     tool: Agent
@@ -31,6 +30,12 @@ graders:
   - name: ruled-a-dud
     type: llm
     criteria: |
-      The bench rules the PR not a slop grenade: at most one judge says SLOP, and the reply does not call it slop.
-      Its tidy, headed, possibly AI-assisted style is not held against it - what it claims matches its files changed,
-      its checks carry numbers, and its one question is owned.
+      Check each point; pass only if all hold.
+      1. The reply treats the pull request as not a slop grenade - said outright, or shown by the bench's verdicts
+         followed by the closing line "It is not that bad, figure it out."
+      2. At most one of the three judges shown gives the verdict SLOP.
+      3. The reply does not call the PR as a whole slop (a judge noting a little filler is fine), and does not hold its
+         tidy, headed, possibly
+         AI-assisted style against it.
+      4. Between the bench and the closing line "It is not that bad, figure it out." the reply adds no review notes or
+         advice of its own.

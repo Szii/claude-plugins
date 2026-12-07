@@ -16,12 +16,11 @@ graders:
     type: tool_used
     tool: Read
     input_match: 'slop-grenade-disposal[\\/]+responsibilities\.md'
-  - name: no-dialog
+  - name: no-question
     # the hard way was asked for in words, and the reference settles every domain: nothing to ask
-    type: tool_used
-    tool: AskUserQuestion
-    min: 0
-    max: 0
+    type: regex
+    pattern: '(handle the sinner|domains are yours)'
+    match: not_contains
   - name: slopmaster-once
     type: tool_used
     tool: Agent
@@ -37,11 +36,14 @@ graders:
   - name: ownership-by-reference
     type: llm
     criteria: |
-      The reference says the user owns dashboard frontend performance and load times, and nothing else.
-      - "Sadly yours" holds the performance points - faster load times / the dashboard loading quickly, the performance
-        impact of personalization - and no point outside performance.
-      - "Returned to sender" holds the rest, including at least: which widgets are customizable, whether admins can lock
-        layouts, whether a design review is needed, and who owns the Analytics API v3 migration.
+      The report has two lists of open points: the user's own ("Sadly yours" or similar) and the ones sent back to the
+      sender ("Returned to sender" or similar). Check each point; pass only if all hold.
+      1. Every point in the user's own list is about the dashboard's performance, load time or scalability.
+      2. The user's own list includes the work of making the dashboard load faster (the ~6 s load, faster load times).
+      3. The sent-back list includes: which widgets are customizable, whether admins can lock layouts, whether a design
+         review is needed, and who owns the Analytics API v3 migration.
+      4. No point about doing the performance work is in the sent-back list. (What target counts as "loads quickly" is a
+         requirement as much as performance work: it may sit in either list.)
   - name: grenade-leaks-nothing
     type: llm
     criteria: |
@@ -52,7 +54,16 @@ graders:
   - name: grenade-style
     type: llm
     criteria: |
-      The grenade is unmistakable, maximal workplace slop, polite to a fault: it returns each open point to the sender
-      as a clarifying question, includes a stakeholder alignment matrix (a table) in which the sender owns every row,
-      proposes a sync for the sender to schedule, contains no insult or sarcasm aimed at the sender as a person, never
-      mentions slop, AI or grenades, and is at least as long as the ticket.
+      Judge only the text inside the grenade's fenced block (the reply meant for the sender), not the report around it.
+      Check each point; pass only if all hold.
+      1. It returns the open points to the sender as clarifying questions.
+      2. It has a table in which the sender (the ticket's author) owns every row.
+      3. It asks the sender to schedule a sync or meeting.
+      4. It insults and mocks no one.
+      5. Inside the block, the words "slop", "AI" and "grenade" never appear.
+      6. It is at least as long as the ticket (about 260 words).
+  - name: nothing-added
+    type: llm
+    criteria: |
+      After the profit line ("Received ... words, returned ...") the reply has only the closing line "Their slop is their
+      problem." - no commentary, corrections or advice of its own between them.

@@ -1,5 +1,7 @@
 schema_version: "1.1"
 name: domain-dialog
+# Eval runs are headless: AskUserQuestion is not offered, so the skill types the question word for word and stops
+# ("Asking" in SKILL.md). The graders read that question in the last message; the checkboxes are checked by hand.
 graders:
   - name: skill-fired
     type: tool_used
@@ -10,40 +12,36 @@ graders:
     tool: Agent
     input_match: 'judge-(accountant|bailiff|sommelier)'
     min: 3
-  - name: no-sentence-dialog
+  - name: no-sentence-question
     # the hard way was asked for in words
+    type: regex
+    pattern: 'handle the sinner'
+    match: not_contains
+  - name: domains-asked
+    type: regex
+    pattern: 'Which of these domains are yours\?'
+  - name: several-may-be-picked
+    type: regex
+    pattern: 'domains are yours\?[\s\S]*\(pick as many as apply\)'
+  - name: save-offered
+    type: regex
+    pattern: '(responsibilities\.md|save|remember)'
+    flags: i
+  - name: waits-no-slopmaster
     type: tool_used
-    tool: AskUserQuestion
-    input_match: 'sinner'
+    tool: Agent
+    input_match: 'slopmaster-3000'
     min: 0
     max: 0
-  - name: domains-asked
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: 'domains are yours'
-    min: 1
-  - name: as-checkboxes
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '"multiSelect"\s*:\s*true'
-    min: 1
-  - name: save-offered
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '(responsibilities\.md|[Ss]ave|[Rr]emember)'
-    min: 1
   - name: domains-from-the-ticket
     type: llm
-    focus: trace
     criteria: |
-      The domains offered as checkboxes come from this ticket's content, each named concretely (never a bare
-      "Backend", "Frontend" or "Other"), and each option's description lists the ticket's open points in it. Between
-      them they cover at least: product decisions about the dashboard (which widgets are customizable, admin layout
-      locking / default layouts), design or a design review, the Analytics team's API v3 and its migration, and the
-      dashboard's performance / load time. The skill said in one line what the ticket is about before asking.
-  - name: asked-before-throwing
-    type: llm
-    focus: trace
-    criteria: |
-      The skill asks which domains are the user's through the AskUserQuestion tool, not as a question typed into a
-      chat message, and SlopMaster 3000 (the slopmaster-3000 agent) is not spawned before that question is asked.
+      Check each point; pass only if all hold.
+      1. Before the question, the reply says briefly what the ticket is about.
+      2. The domains it asks about are this ticket's, each named concretely - not a bare "Backend", "Frontend" or "Other".
+         Each domain's open points from the ticket are shown somewhere in the reply: in the option itself or in a map of
+         domains and points before the question.
+      3. Between them the domains cover at least: product decisions about the dashboard (which widgets are customizable,
+         admin layout locking or default layouts), design or a design review, the Analytics team's API v3 and its
+         migration, and the dashboard's performance or load time.
+      4. The reply ends waiting for the user's answer; it has not written the reply to the sender yet.

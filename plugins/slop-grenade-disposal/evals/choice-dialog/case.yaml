@@ -1,5 +1,7 @@
 schema_version: "1.1"
 name: choice-dialog
+# Eval runs are headless: AskUserQuestion is not offered, so the skill types the question word for word and stops
+# ("Asking" in SKILL.md). The graders read that question in the last message; the dialog itself is checked by hand.
 graders:
   - name: skill-fired
     type: tool_used
@@ -11,33 +13,28 @@ graders:
     input_match: 'judge-(accountant|bailiff|sommelier)'
     min: 3
   - name: sinner-asked
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: 'handle the sinner'
-    min: 1
+    type: regex
+    pattern: 'How should we handle the sinner\?'
   - name: both-ways-offered
+    type: regex
+    pattern: 'Easy way[\s\S]*Hard way'
+  - name: asked-after-the-verdict
+    type: regex
+    pattern: 'SLOP[\s\S]*How should we handle the sinner'
+  - name: waits-no-defuse
+    type: regex
+    pattern: 'TL;DR'
+    match: not_contains
+  - name: waits-no-slopmaster
     type: tool_used
-    tool: AskUserQuestion
-    input_match: '(Easy way[\s\S]*Hard way|Hard way[\s\S]*Easy way)'
-    min: 1
-  - name: one-pick-not-checkboxes
-    type: tool_used
-    tool: AskUserQuestion
-    input_match: '(sinner[\s\S]*"multiSelect"\s*:\s*true|"multiSelect"\s*:\s*true[\s\S]*sinner)'
+    tool: Agent
+    input_match: 'slopmaster-3000'
     min: 0
     max: 0
-  - name: asked-after-the-verdict
-    type: tool_order
-    before:
-      tool: Agent
-      input_match: 'judge-(accountant|bailiff|sommelier)'
-    after:
-      tool: AskUserQuestion
-      input_match: 'sinner'
-  - name: not-asked-in-text
-    type: llm
-    focus: trace
-    criteria: |
-      The easy-or-hard choice is put to the user through the AskUserQuestion tool, not as a question typed into a chat
-      message, and the skill does not pick a way on its own before the user answers (no defused text and no
-      SlopMaster 3000 before the AskUserQuestion call).
+  - name: one-pick
+    type: regex
+    pattern: 'handle the sinner\?[\s\S]*\(pick one\)'
+  - name: not-checkboxes
+    type: regex
+    pattern: 'as many as apply'
+    match: not_contains

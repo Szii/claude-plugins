@@ -12,6 +12,12 @@ its writer: padding, boilerplate, generated filler, asks with no owner, question
 This skill follows one flow, in order, and stops at the first end it reaches. It never posts, comments, transitions or sends
 anything anywhere: it writes text for the user, and the user decides what to do with it. The pin is theirs to pull.
 
+**Asking.** Every question this skill puts to the user goes through the interactive dialog (`AskUserQuestion`), worded
+exactly as written here - never typed into a reply while that tool exists. Only where it does not exist (a headless run,
+such as `claude -p` or an eval) type the same question word for word with the same options, numbered, followed by
+"(pick one)" - or "(pick as many as apply)" where the dialog would show checkboxes. Either way the flow stops at the question: nothing after it
+happens before the answer.
+
 The user invoked it with: $ARGUMENTS
 
 ## 1. Find the target
@@ -40,18 +46,19 @@ Spawn the bench in parallel - all three in one message - each with the full targ
 
 ## 3. Judge the target: is it really a slop grenade?
 
-Majority rules: two `SLOP` verdicts or more and it is live. Show the bench in one short block - each judge's name, verdict,
-score and their one-line sentence. Nothing more of their reports unless the user asks.
+Wait for all three rulings - say nothing to the user and ask nothing before the last one is in, even when two already
+agree. Then majority rules: two `SLOP` verdicts or more and it is live. Show the bench in one short block - each judge's
+name, verdict, score and their one-line sentence. Nothing more of their reports unless the user asks.
 
-- **A dud** (fewer than two `SLOP`): end here with exactly this line, in italics:
+- **A dud** (fewer than two `SLOP`): end here with exactly this line, in italics, and add nothing of your own before it -
+  no review notes, no advice; figuring it out is the user's:
   *It is not that bad, figure it out.*
 
 ## 4. How should we handle the sinner?
 
 If the user already said which way - `--easy` / `--hard`, or in words ("defuse it", "the hard way", "throw it back") - that
-is the answer. Otherwise, once the bench has found slop, ask with the
-interactive question tool (`AskUserQuestion`) - never a typed answer: one single-select question, "How should we handle
-the sinner?" (header "Sentence"), two options:
+is the answer. Otherwise, once the bench has found slop, ask in the dialog (see "Asking"): one single-select question,
+exactly "How should we handle the sinner?" (header "Sentence"), two options:
 
 - **Easy way** - defuse it: the few lines it should have been.
 - **Hard way** - invoke SlopMaster 3000: their slop is their problem.
@@ -88,11 +95,11 @@ invoked, find out what is whose. SlopMaster runs as a subagent and cannot ask th
    It lists domains under "Mine" and "Not mine". A domain it plainly settles is settled - never asked about. The reference
    is there so SlopMaster 3000 does not have to ask.
 3. **Ask about the rest - checkboxes, always.** For the domains the reference does not settle (all of them when there is no
-   reference), ask with the interactive question tool (`AskUserQuestion`) and `multiSelect: true`, so the user ticks boxes:
-   each question "Which of these domains are yours?" (header "Yours?"), one option a domain - its name as the label, its
-   open points as the description. The tool takes two to four options a question and four questions a call: split the
-   domains across questions, and past sixteen, across calls; a lone domain left over gets a "None of the above" option
-   beside it. Never fall back to typed answers. A domain not ticked is not theirs.
+   reference), ask in the dialog (see "Asking") with `multiSelect: true`, so the user ticks boxes: each question exactly
+   "Which of these domains are yours?" (header "Yours?"), one option a domain - its name as the label, its open points as
+   the description. The tool takes two to four options a question and four questions a call: split the domains across
+   questions, and past sixteen, across calls; a lone domain left over gets a "None of the above" option beside it. A
+   domain not ticked is not theirs.
 4. **Offer to remember.** When anything was asked, ask in the same call if there is room, else right after - a
    single-select question: save the answers
    to `~/.claude/slop-grenade-disposal/responsibilities.md` (every project), to
@@ -103,8 +110,10 @@ invoked, find out what is whose. SlopMaster runs as a subagent and cannot ask th
 5. **Invoke SlopMaster 3000**: spawn `slopmaster-3000` (`slop-grenade-disposal:slopmaster-3000`) once, with the full target
    text verbatim, its source, the sender's name if known, the one-line assessment, the open points by domain, and which
    domains are the user's.
-6. Show its report as it returns it: the useful info filtered out for the user, the open points it sends back, the ones that
-   are sadly the user's own, the grenade in one fenced block ready to copy, and the profit line.
-7. End with exactly this line, in italics: *Their slop is their problem.*
+6. Show its report verbatim - its headings, their order and the grenade's fenced block exactly as it returns them, never
+   reworded or summarised: the useful info filtered out for the user, the open points it sends back, the ones that are
+   sadly the user's own, the grenade ready to copy, and the profit line.
+7. End with exactly this line, in italics, and add nothing of your own between the report and it - no commentary, no
+   corrections, no advice: *Their slop is their problem.*
 
 Never post the grenade anywhere, even if asked in the same breath: hand it over, and let the user throw it.
