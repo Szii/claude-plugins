@@ -25,7 +25,7 @@ Take the target from the arguments (drop `--easy` / `--hard` first, remember whi
   description and the comment the user points at. Without one, ask the user to paste the text.
 - **A file path**: read the file.
 - **Anything else**: the arguments are the text itself.
-- **Nothing**: ask the user to paste the target.
+- **Nothing**: the text the user pasted with the request; when there is none, ask the user to paste the target.
 
 Keep the target's text verbatim and note who wrote it (the sender) when the source says so.
 
@@ -48,7 +48,8 @@ score and their one-line sentence. Nothing more of their reports unless the user
 
 ## 4. How should we handle the sinner?
 
-If the arguments carried `--easy` or `--hard`, that is the answer. Otherwise, once the bench has found slop, ask with the
+If the user already said which way - `--easy` / `--hard`, or in words ("defuse it", "the hard way", "throw it back") - that
+is the answer. Otherwise, once the bench has found slop, ask with the
 interactive question tool (`AskUserQuestion`) - never a typed answer: one single-select question, "How should we handle
 the sinner?" (header "Sentence"), two options:
 

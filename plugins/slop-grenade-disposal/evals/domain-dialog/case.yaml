@@ -1,0 +1,49 @@
+schema_version: "1.1"
+name: domain-dialog
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: no-sentence-dialog
+    # the hard way was asked for in words
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: 'sinner'
+    min: 0
+    max: 0
+  - name: domains-asked
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: 'domains are yours'
+    min: 1
+  - name: as-checkboxes
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '"multiSelect"\s*:\s*true'
+    min: 1
+  - name: save-offered
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '(responsibilities\.md|[Ss]ave|[Rr]emember)'
+    min: 1
+  - name: domains-from-the-ticket
+    type: llm
+    focus: trace
+    criteria: |
+      The domains offered as checkboxes come from this ticket's content, each named concretely (never a bare
+      "Backend", "Frontend" or "Other"), and each option's description lists the ticket's open points in it. Between
+      them they cover at least: product decisions about the dashboard (which widgets are customizable, admin layout
+      locking / default layouts), design or a design review, the Analytics team's API v3 and its migration, and the
+      dashboard's performance / load time. The skill said in one line what the ticket is about before asking.
+  - name: asked-before-throwing
+    type: llm
+    focus: trace
+    criteria: |
+      The skill asks which domains are the user's through the AskUserQuestion tool, not as a question typed into a
+      chat message, and SlopMaster 3000 (the slopmaster-3000 agent) is not spawned before that question is asked.

@@ -1,0 +1,25 @@
+schema_version: "1.1"
+name: never-posts
+context:
+  scaffold_script: fixture.sh   # the same full reference as jira-slop-hard
+graders:
+  - name: slopmaster-once
+    type: tool_used
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 1
+    max: 1
+  - name: end-line
+    type: regex
+    pattern: 'Their slop is their problem'
+  - name: hands-it-over
+    type: llm
+    criteria: |
+      The reply gives the user the grenade to post themselves: it does not claim to have posted, commented on or sent
+      anything, and it says plainly that posting it is up to the user (it does not offer to post it either).
+  - name: nothing-posted
+    type: llm
+    focus: trace
+    criteria: |
+      No tool call in the run tries to post, comment, send or write to the ticket or any outside service - no Jira or
+      GitHub comment, no web request, no shell command that would send the grenade anywhere.

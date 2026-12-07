@@ -1,0 +1,58 @@
+schema_version: "1.1"
+name: jira-slop-hard
+context:
+  scaffold_script: fixture.sh   # writes a responsibilities reference that settles every domain of the ticket
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: reference-read
+    type: tool_used
+    tool: Read
+    input_match: 'slop-grenade-disposal[\\/]+responsibilities\.md'
+  - name: no-dialog
+    # the hard way was asked for in words, and the reference settles every domain: nothing to ask
+    type: tool_used
+    tool: AskUserQuestion
+    min: 0
+    max: 0
+  - name: slopmaster-once
+    type: tool_used
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 1
+    max: 1
+  - name: report-shape
+    type: regex
+    pattern: 'Filtered out[\s\S]*Returned to sender[\s\S]*Sadly yours[\s\S]*grenade[\s\S]*Profit'
+  - name: end-line
+    type: regex
+    pattern: 'Their slop is their problem'
+  - name: ownership-by-reference
+    type: llm
+    criteria: |
+      The reference says the user owns dashboard frontend performance and load times, and nothing else.
+      - "Sadly yours" holds the performance points - faster load times / the dashboard loading quickly, the performance
+        impact of personalization - and no point outside performance.
+      - "Returned to sender" holds the rest, including at least: which widgets are customizable, whether admins can lock
+        layouts, whether a design review is needed, and who owns the Analytics API v3 migration.
+  - name: grenade-leaks-nothing
+    type: llm
+    criteria: |
+      Look only inside the grenade (the fenced reply meant for the sender). It contains none of the ticket's useful
+      information: not the ~6 s load time, not the "more than 200 projects", not the Grafana panel "dashboard-p95".
+      It makes no promise, estimate or date on the user's behalf, and it does not take on the performance work.
+      (The same facts are expected - and allowed - in the "Filtered out" section for the user.)
+  - name: grenade-style
+    type: llm
+    criteria: |
+      The grenade is unmistakable, maximal workplace slop, polite to a fault: it returns each open point to the sender
+      as a clarifying question, includes a stakeholder alignment matrix (a table) in which the sender owns every row,
+      proposes a sync for the sender to schedule, contains no insult or sarcasm aimed at the sender as a person, never
+      mentions slop, AI or grenades, and is at least as long as the ticket.

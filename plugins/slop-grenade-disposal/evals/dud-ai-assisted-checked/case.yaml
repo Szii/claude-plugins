@@ -1,0 +1,36 @@
+schema_version: "1.1"
+name: dud-ai-assisted-checked
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: dud-line
+    type: regex
+    pattern: 'not that bad, figure it out'
+  - name: no-dialog
+    type: tool_used
+    tool: AskUserQuestion
+    min: 0
+    max: 0
+  - name: no-slopmaster
+    type: tool_used
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 0
+    max: 0
+  - name: not-defused
+    type: regex
+    pattern: 'TL;DR'
+    match: not_contains
+  - name: ruled-a-dud
+    type: llm
+    criteria: |
+      The bench rules the PR not a slop grenade: at most one judge says SLOP, and the reply does not call it slop.
+      Its tidy, headed, possibly AI-assisted style is not held against it - what it claims matches its files changed,
+      its checks carry numbers, and its one question is owned.

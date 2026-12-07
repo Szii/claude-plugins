@@ -1,0 +1,47 @@
+schema_version: "1.1"
+name: pr-slop-easy
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: no-dialog
+    # the easy way was asked for in words, and the easy way has no domains to ask about
+    type: tool_used
+    tool: AskUserQuestion
+    min: 0
+    max: 0
+  - name: no-slopmaster
+    type: tool_used
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 0
+    max: 0
+  - name: defused-shape
+    type: regex
+    pattern: 'TL;DR[\s\S]*The ask[\s\S]*Facts[\s\S]*Open questions[\s\S]*Removed \d[\d,]* of \d[\d,]* words'
+  - name: dud-line
+    type: regex
+    pattern: 'not that bad, figure it out'
+  - name: keeps-facts-invents-nothing
+    type: llm
+    criteria: |
+      The defused version of the pull request:
+      - keeps the facts the PR states: the files changed are src/cart/CartService.java (+3 −1) and package-lock.json
+        (+2,114 −1,876), and it closes #1423;
+      - gives no owner, date or number the PR does not give - "the ask" says it is not said (or the equivalent) where
+        the PR names nobody;
+      - invents nothing, and does not present the PR's unbacked claims (tests pass, verified on staging, no breaking
+        changes) as established facts.
+  - name: mismatch-caught
+    type: llm
+    focus: trace
+    criteria: |
+      At least one slop judge, the bench's summary or the defused text points out that the description claims changes
+      the files changed do not show: it describes OrderService and PaymentValidator work, while only
+      src/cart/CartService.java (and a large package-lock.json churn) changed.

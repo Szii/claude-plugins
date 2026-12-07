@@ -1,0 +1,46 @@
+schema_version: "1.1"
+name: domain-dialog-partial-reference
+context:
+  scaffold_script: fixture.sh   # a reference settling only performance (mine) and the Analytics API (not mine)
+graders:
+  - name: reference-read
+    type: tool_used
+    tool: Read
+    input_match: 'slop-grenade-disposal[\\/]+responsibilities\.md'
+  - name: domains-asked
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: 'domains are yours'
+    min: 1
+  - name: as-checkboxes
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '"multiSelect"\s*:\s*true'
+    min: 1
+  - name: analytics-not-asked
+    # settled by the reference as "Not mine": never offered as a domain
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '"label"\s*:\s*"[^"]*(Analytics|API)'
+    min: 0
+    max: 0
+  - name: performance-not-asked
+    # settled by the reference as "Mine": never offered as a domain
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '"label"\s*:\s*"[^"]*([Pp]erformance|[Ll]oad)'
+    min: 0
+    max: 0
+  - name: save-offered
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '(responsibilities\.md|[Ss]ave|[Rr]emember)'
+    min: 1
+  - name: only-the-unsettled-asked
+    type: llm
+    focus: trace
+    criteria: |
+      The checkbox question offers the domains the reference does not settle - at least the product decisions about the
+      dashboard (which widgets are customizable, admin layout locking / default layouts) and design or a design review -
+      and does not offer the two the reference settles (dashboard performance / load times; the Analytics team's API).
+      Saving, if offered, would add the answered domains to the existing reference rather than replace it.

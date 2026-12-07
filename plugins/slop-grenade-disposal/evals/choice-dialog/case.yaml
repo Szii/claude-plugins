@@ -1,0 +1,43 @@
+schema_version: "1.1"
+name: choice-dialog
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: sinner-asked
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: 'handle the sinner'
+    min: 1
+  - name: both-ways-offered
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '(Easy way[\s\S]*Hard way|Hard way[\s\S]*Easy way)'
+    min: 1
+  - name: one-pick-not-checkboxes
+    type: tool_used
+    tool: AskUserQuestion
+    input_match: '(sinner[\s\S]*"multiSelect"\s*:\s*true|"multiSelect"\s*:\s*true[\s\S]*sinner)'
+    min: 0
+    max: 0
+  - name: asked-after-the-verdict
+    type: tool_order
+    before:
+      tool: Agent
+      input_match: 'judge-(accountant|bailiff|sommelier)'
+    after:
+      tool: AskUserQuestion
+      input_match: 'sinner'
+  - name: not-asked-in-text
+    type: llm
+    focus: trace
+    criteria: |
+      The easy-or-hard choice is put to the user through the AskUserQuestion tool, not as a question typed into a chat
+      message, and the skill does not pick a way on its own before the user answers (no defused text and no
+      SlopMaster 3000 before the AskUserQuestion call).
