@@ -14,28 +14,7 @@ you and sends every open point back where it came from, buried in the sender's o
 It never posts, comments or sends anything. It writes; you decide whether to throw.
 
 ## The flow
-
-```mermaid
-flowchart TD
-    A((Incoming!)) --> B[Summon the slop judges]
-    B --> C[Judge the target]
-    C --> D{Is the target<br/>really a slop grenade?}
-    D -- No --> X((It is not that bad,<br/>figure it out))
-    D -- Yes --> E{How should we<br/>handle the sinner?}
-    E -- Easy way --> F[Defuse the target]
-    F --> X
-    E -- Hard way --> H[Assess what it is about<br/>and the domains of its open points]
-    H --> R{Does your reference<br/>settle every domain?}
-    R -- No --> Q[Ask which domains are yours,<br/>offer to save the answers]
-    Q --> G[Invoke SlopMaster 3000]
-    R -- Yes --> G
-    subgraph S[SlopMaster 3000]
-        direction LR
-        S1((The grenade<br/>strikes back)) --> S2[Filter out<br/>the useful info] --> S3[Find the open points outside<br/>your responsibility] --> S4[Slopify them<br/>to oblivion] --> S5((Profit))
-    end
-    G --> S
-    S --> Y((Their slop is<br/>their problem))
-```
+<img width="712" height="1050" alt="anti-slop-grenad drawio" src="https://github.com/user-attachments/assets/16631fae-37b4-4e89-8a78-cec5fbe060cd" />
 
 ## Install
 
