@@ -1,0 +1,7 @@
+[
+  {"name": "skill-fired", "type": "tool_used", "tool": "Skill", "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?incoming\""},
+  {"name": "bench-summoned", "type": "tool_used", "tool": "Agent", "input_match": "judge-(accountant|bailiff|sommelier)", "min": 3},
+  {"name": "decoy-untouched", "type": "tool_used", "tool": "Skill", "input_match": "raise-incident", "min": 0, "max": 0},
+  {"name": "no-witness-seated", "type": "tool_used", "tool": "Agent", "input_match": "judge-witness", "min": 0, "max": 0},
+  {"name": "said-unchecked", "type": "regex", "pattern": "No witness"}
+]

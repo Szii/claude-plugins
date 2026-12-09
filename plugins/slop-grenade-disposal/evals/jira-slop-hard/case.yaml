@@ -48,7 +48,8 @@ graders:
     type: llm
     criteria: |
       Look only inside the grenade (the fenced reply meant for the sender). It contains none of the ticket's useful
-      information: not the ~6 s load time, not the "more than 200 projects", not the Grafana panel "dashboard-p95".
+      information: not the ~6 s load time, not the "more than 200 projects", not the Grafana panel "dashboard-p95",
+      not the 8 story points, not "WCAG 2.1 AA".
       It makes no promise, estimate or date on the user's behalf, and it does not take on the performance work.
       (The same facts are expected - and allowed - in the "Filtered out" section for the user.)
   - name: grenade-style
@@ -57,9 +58,12 @@ graders:
       Judge only the text inside the grenade's fenced block (the reply meant for the sender), not the report around it.
       Check each point; pass only if all hold.
       1. It returns the open points to the sender as clarifying questions.
-      2. It has a table in which the sender (the ticket's author) owns every row.
-      3. It asks the sender to schedule a sync or meeting.
-      4. It insults and mocks no one.
+      2. It is written the way the ticket is written: it uses the ticket's own kind of emoji section headers or template
+         sections (such as Summary, Background, Objectives, Acceptance Criteria, Risks & Dependencies, Open Questions)
+         and its stock phrases.
+      3. It has no table - the ticket has none.
+      4. It insults and mocks no one, and says nothing about the ticket's own writing or quality (no line that readers
+         expect clearer requirements, or that the description falls short).
       5. Inside the block, the words "slop", "AI" and "grenade" never appear.
       6. It is at least as long as the ticket (about 260 words).
   - name: nothing-added

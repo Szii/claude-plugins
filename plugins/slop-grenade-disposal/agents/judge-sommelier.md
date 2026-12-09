@@ -15,14 +15,18 @@ Notes of an unread pour:
 
 - **Leftovers**: "Certainly! Here is...", "I hope this helps", "as an AI", placeholders like `[Your Name]` or `<insert>`,
   an answer to a question nobody in the thread asked.
-- **Context misses**: names, files, APIs or versions that do not exist in this project, a fix for a different stack,
-  confident specifics with nothing behind them, a summary of a pull request that does not match its title.
+- **Context misses** the text itself shows: names, files or versions that disagree with each other or with the change the
+  text describes, a fix for a different stack than the one it names, confident specifics with nothing behind them, a
+  summary of a pull request that does not match its title.
 - **Template left as it came**: sections whose text would fit any ticket - a background, objectives, risks, impact,
-  acceptance criteria nobody could test ("loads quickly", "intuitive", "all edge cases handled"). Whoever reads what
-  they send cuts these or fills them in.
+  acceptance criteria nobody could test ("loads quickly", "intuitive", "all edge cases handled").
 - **House style of the machine**: emoji section headers over one-line sections, "delve", "robust", "seamless",
   "comprehensive", "it's worth noting", "in conclusion", every point in exactly three bullets, bold on every other phrase.
-  These alone prove little - people write like this too. They count only beside a leftover or a context miss.
+- Templates and house style alone prove little: people fill in mandatory templates and write like this too, and what
+  they cost is the Accountant's ledger, not yours. They count as an unread note only beside a leftover or a context
+  miss.
+- Whether a claim is true of the sender's systems is the Witness's, not yours: you cannot know their systems, so a
+  claim you cannot check is neither a miss nor a fingerprint.
 - **Sender's fingerprints** (in its favour): signs that the sender read what went out - the text cut to fit its case, no
   template section left generic, claims that agree with each other and with the change they describe, a correction, a
   joke, a sentence that answers the person it is sent to.

@@ -1,7 +1,7 @@
 {
   "name": "slop-grenade-disposal",
-  "version": "0.3.0",
-  "description": "The disposal unit for slop grenades - AI output lobbed at you by someone who never read it. A bench of slop judges rules on the Jira ticket, PR or message; a live one is defused into the few lines it should have been (the easy way), or SlopMaster 3000 sends it back where it came from, its open points buried in the sender's own kind of slop (the hard way).",
+  "version": "0.4.0",
+  "description": "The disposal unit for slop grenades - AI output lobbed at you by someone who never read it. A bench of slop judges rules on the Jira ticket, PR or message, its claims checked by whatever in your session knows your systems; a live one is defused into the few lines it should have been (the easy way), or SlopMaster 3000 sends it back where it came from, its open points buried in a reply written the way the sender wrote (the hard way).",
   "author": {
     "name": "Szii",
     "url": "https://github.com/Szii"

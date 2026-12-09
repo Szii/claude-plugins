@@ -32,24 +32,42 @@ It never posts, comments or sends anything. It writes; you decide whether to thr
 /slop-grenade-disposal:incoming <paste the text>
 ```
 
-A GitHub pull request, issue or one comment of it (by its `#issuecomment-` link) is read with `gh`; a Jira ticket through a
-connected Jira tool, or pasted. `--easy` or `--hard` skips the question of how to handle the sinner.
+A GitHub pull request, issue or one comment of it (by its `#issuecomment-` link) is read with `gh`, a pull request with its
+diff and checks; a Jira ticket through a connected Jira tool, or pasted. `--easy` or `--hard` skips the question of how to
+handle the sinner.
 
 ## The bench
 
 | Judge | Asks |
 |---|---|
-| The Accountant | How many words does each fact cost the reader? |
-| The Bailiff | Who must do what - and could the sender have answered it themselves? |
+| The Accountant | How many words does each fact cost the reader - and is it on the path from the problem to its fix? |
+| The Bailiff | Who must do what, is it said up front - and could the sender have answered it themselves? |
 | The Sommelier | Did the one who sent it read it? |
+| The Witness | Is what it says true? Sits only when the claims could be checked. |
 
-Two `SLOP` verdicts make it live. All three are told the same thing: AI help is not the crime, unread work handed on is, and
-when in doubt the verdict is NOT SLOP. The grenade is for the guilty.
+Two `SLOP` verdicts among the first three make it live - or the Witness's alone, when the target rests on a claim that is not
+true. The Witness can convict, never acquit. All of them are told the same thing: AI help is not the crime, unread work
+handed on is, and when in doubt the verdict is NOT SLOP. The grenade is for the guilty.
+
+## Witnesses
+
+Whether a ticket's story about your services is true is something only your own systems know - the plugin knows nothing
+about them, and names nothing. Before the bench sits, it lists the target's checkable claims (which service sends what,
+who logs it, what a change does) and looks through what your session offers - skills, agents, tools - for anything whose
+**description** says it knows those systems: a dependency map, an architecture skill, a service catalogue. Install such a
+plugin beside this one and it is found; nothing to configure. A pull request's own diff and checks are a witness too.
+
+- It asks, never acts: a skill or tool whose job is to change, post, page or send is never called, however close its
+  subject.
+- A witness gets only the names and claims it needs, never the whole ticket.
+- With no witness, the bench judges the form alone, and says the claims went unchecked.
 
 ## The easy way
 
-The target defused: a one-line TL;DR, the ask (who, what, by when - "not said" where it doesn't say), the facts, the open
-questions, and how many words were cut. Nothing added, nothing guessed.
+The target defused: a one-line TL;DR, the ask (who, what, by when - "not said" where it doesn't say), the facts in the order
+the work needs them (what is wrong, its cause, where to fix it, how to tell it's fixed), the open questions, and how many
+words were cut. Analysis off that path is one line, "Also in the target: ...". A claim a witness checked keeps its ✓ or its
+✗ with what is true instead. Nothing added, nothing guessed.
 
 ## The hard way
 
@@ -61,12 +79,13 @@ checkbox dialog, "Which of these domains are yours?", and it offers to save your
 
 Then SlopMaster 3000 gives you:
 
-- **Filtered out - for your eyes only**: the useful info, which the grenade leaves out.
+- **Filtered out - for your eyes only**: the useful info, which the grenade leaves out - with what a witness found untrue.
 - **Returned to sender**: every open point in a domain that is not yours.
 - **Sadly yours**: the points in your domains. It is honest about these.
-- **The grenade**: the reply, ready to copy. Polite to a fault, enormous, empty: every point back as a clarifying question,
-  a Stakeholder Alignment Matrix where every owner is the sender, a sync for them to schedule. No insults, no false
-  statements, no promises on your behalf.
+- **The grenade**: the reply, ready to copy, written exactly the way the sender wrote - their template, their headings,
+  their phrases, their tone, their length - with every point back as a question, asked the way they ask things. A claim
+  a witness found untrue comes back as a question about how it was verified. Nothing in a style of its own, no insults, no
+  false statements, no promises on your behalf.
 - **Profit**: the reading time handed back.
 
 ### Your responsibilities reference
@@ -78,5 +97,5 @@ your answers: each grenade asks only about domains it hasn't seen yet.
 
 ## A word of caution
 
-The grenade is a joke that works because the sender recognises their own kind of text. Throw it at the right person, and
+The grenade is a joke that works because the sender recognises their own text. Throw it at the right person, and
 keep the easy way for everyone else.

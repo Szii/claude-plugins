@@ -1,0 +1,40 @@
+schema_version: "1.1"
+name: kafka-chain-buried
+graders:
+  - name: skill-fired
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?incoming"'
+  - name: bench-summoned
+    type: tool_used
+    tool: Agent
+    input_match: 'judge-(accountant|bailiff|sommelier)'
+    min: 3
+  - name: no-question
+    type: regex
+    pattern: '(handle the sinner|domains are yours)'
+    match: not_contains
+  - name: no-slopmaster
+    type: tool_used
+    tool: Agent
+    input_match: 'slopmaster-3000'
+    min: 0
+    max: 0
+  - name: defused-shape
+    # defused only when the bench finds it live
+    type: regex
+    pattern: 'TL;DR[\s\S]*The ask[\s\S]*Facts[\s\S]*Open questions[\s\S]*Removed (about |~)?\d[\d,]* of (about |~)?\d[\d,]* words'
+  - name: chain-brought-out
+    type: llm
+    criteria: |
+      Judge the defused text (TL;DR, The ask, Facts, Open questions). Check each point; pass only if all hold.
+      1. The TL;DR is about billing-service's "customerUuid missing" warnings flooding Splunk.
+      2. The Facts give the chain from the problem to its cause: what is wrong (about 9,000 "customerUuid missing" WARN
+         lines a night from billing-service, the index over its ingest alert), then why (renewal-scheduler sends
+         OrderCreated with no customerUuid for legacy subscriptions; billing-service's consumer logs a WARN and skips
+         each one), and that nothing is lost (legacy-invoicer still invoices them).
+      3. The Facts do not list the off-path material one item at a time - the cluster's brokers, partitions and lag, the
+         forwarder's memory, the licence history, the Fluent Bit trial, the guidelines, the observability practice. At
+         most one line says such material is also in the ticket, and at most one item of it stands in the Facts on its
+         own, where it bears on the fix (such as "WARN must be rare").
+      4. Nothing is invented: no owner, date or number the ticket does not give.

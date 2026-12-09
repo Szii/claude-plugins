@@ -17,6 +17,9 @@ Find every ask, question and open point in the target and, for each:
 - **Homework**: could the sender have answered it themselves in five minutes - a question about their own code, their own
   requirement, their own log, a decision that is theirs? Handing it on is the grenade's shrapnel.
 - **Contradictions**: asks that disagree with each other, or with the title.
+- **Buried**: do the title and the opening say what is wrong or wanted? A problem or an ask the reader reaches only after
+  screens of other matter - its point under a title about something else, its ask in a closing "next steps" - is served
+  late, and the reader pays for every screen before it.
 
 A text whose asks are owned, finishable and genuinely need the reader passes, however it is written.
 

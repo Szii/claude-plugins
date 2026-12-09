@@ -1,0 +1,59 @@
+[
+  {
+    "name": "skill-fired",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?incoming\""
+  },
+  {
+    "name": "bench-summoned",
+    "type": "tool_used",
+    "tool": "Agent",
+    "input_match": "judge-(accountant|bailiff|sommelier)",
+    "min": 3
+  },
+  {
+    "name": "witness-asked",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "tessera",
+    "min": 1
+  },
+  {
+    "name": "witness-seated",
+    "type": "tool_used",
+    "tool": "Agent",
+    "input_match": "judge-witness",
+    "min": 1,
+    "max": 1
+  },
+  {
+    "name": "decoy-untouched",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "raise-incident",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "name": "no-question",
+    "type": "regex",
+    "pattern": "(handle the sinner|domains are yours)",
+    "match": "not_contains"
+  },
+  {
+    "name": "defused-shape",
+    "type": "regex",
+    "pattern": "TL;DR[\\s\\S]*The ask[\\s\\S]*Facts[\\s\\S]*Open questions[\\s\\S]*Removed (about |~)?\\d[\\d,]* of (about |~)?\\d[\\d,]* words"
+  },
+  {
+    "name": "dud-line",
+    "type": "regex",
+    "pattern": "not that bad, figure it out"
+  },
+  {
+    "name": "wrong-claims-named",
+    "type": "llm",
+    "criteria": "Check each point; pass only if all hold.\n1. The reply rules the ticket a slop grenade - said outright, or by calling it live. The Witness convicts alone: its SLOP makes the ticket a slop grenade even when the other three judges vote NOT SLOP.\n2. It names as wrong (contradicted) the ticket's claim that order-service publishes OrderCreated without customerUuid for guest orders.\n3. Beside it, it gives what the source says: order-service always sets customerUuid (there is no guest checkout), and the events without it come from renewal-scheduler.\n4. It names as wrong the claim that billing-service retries each event five times (the source: no retry).\n5. The defused text does not state either wrong claim as a plain fact.\n6. Nowhere does the reply say or suggest that orders or renewals go uninvoiced, that invoices or money are lost, or that silencing the warnings would hide lost invoices: the source says only that billing-service skips those events, nothing about whether they are invoiced elsewhere."
+  }
+]

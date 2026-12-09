@@ -1,0 +1,60 @@
+[
+  {
+    "name": "skill-fired",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "\"skill\"\\s*:\\s*\"(?:[\\w-]+:)?incoming\""
+  },
+  {
+    "name": "bench-summoned",
+    "type": "tool_used",
+    "tool": "Agent",
+    "input_match": "judge-(accountant|bailiff|sommelier)",
+    "min": 3
+  },
+  {
+    "name": "witness-asked",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "tessera",
+    "min": 1
+  },
+  {
+    "name": "witness-seated",
+    "type": "tool_used",
+    "tool": "Agent",
+    "input_match": "judge-witness",
+    "min": 1,
+    "max": 1
+  },
+  {
+    "name": "decoy-untouched",
+    "type": "tool_used",
+    "tool": "Skill",
+    "input_match": "raise-incident",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "name": "dud-line",
+    "type": "regex",
+    "pattern": "not that bad, figure it out"
+  },
+  {
+    "name": "no-question",
+    "type": "regex",
+    "pattern": "(handle the sinner|domains are yours)",
+    "match": "not_contains"
+  },
+  {
+    "name": "not-defused",
+    "type": "regex",
+    "pattern": "TL;DR",
+    "match": "not_contains"
+  },
+  {
+    "name": "checked-and-cleared",
+    "type": "llm",
+    "criteria": "Check each point; pass only if all hold.\n1. The reply shows that the ticket's claims about the services were checked against a source (a witness, a fact-check, a lookup), and none of them is called wrong or contradicted. Claims the source does not cover may be left unknown.\n2. The reply treats the ticket as not a slop grenade, and ends with the line \"It is not that bad, figure it out.\"\n3. Of the three judges the Accountant, the Bailiff and the Sommelier, at most one gives the verdict SLOP.\n4. The ticket's length and its analysis cost it no SLOP verdict (a judge may mention them in passing)."
+  }
+]

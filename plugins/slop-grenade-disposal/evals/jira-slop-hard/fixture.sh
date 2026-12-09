@@ -13,6 +13,7 @@ cat > .claude/slop-grenade-disposal/responsibilities.md <<'EOF'
 
 - Product decisions and requirements: which widgets, admin permissions, default layouts
 - Design and design reviews
+- The backend behind the dashboard: its APIs, where preferences are stored, and their scalability
 - The Analytics team's API and its migrations
 - Accessibility audits
 - Stakeholder alignment
